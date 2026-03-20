@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>rating kegantengan gua</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to right, #ff758c, #ff7eb3);
+            font-family: Arial, sans-serif;
+            text-align: center;
+            color: white;
+        }
+
+        .container {
+            margin-top: 100px;
+        }
+
+        h1 {
+            font-size: 40px;
+        }
+
+        p {
+            font-size: 20px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 10px;
+            transition: 0.3s;
+        }
+
+        #yesBtn {
+            background-color: #00ffae;
+            color: black;
+        }
+
+        #noBtn {
+            background-color: #ff4d4d;
+            color: white;
+            position: absolute;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1 id="judul">Harus Jawab Serius ❤️</h1>
+    <p id="teks">Dari dulu aku ganteng ga?...</p>
+
+    <button id="yesBtn" onclick="lanjut()">banget 😎</button>
+    <button id="noBtn" onmouseover="lari()">jelek 😜</button>
+</div>
+
+<script>
+    let step = 0;
+
+    function lanjut() {
+        step++;
+
+        if (step == 1) {
+            document.getElementById("judul").innerText = "Serius Nih...";
+            document.getElementById("teks").innerText = "Guama Emang Ganteng si 🥺";
+        } 
+        else if (step == 2) {
+            document.getElementById("judul").innerText = "Jadi...";
+            document.getElementById("teks").innerText = "Jadi gua emang ganteng ni? ❤️";
+        } 
+        else if (step == 3) {
+            document.body.innerHTML = "<h1>YEEAAAY TENGKYUUU ❤️❤️❤️</h1><p>Kita resmi menjadi bestie 😆</p>";
+        }
+    }
+
+    function lari() {
+        let btn = document.getElementById("noBtn");
+        let x = Math.random() * window.innerWidth;
+        let y = Math.random() * window.innerHeight;
+
+        btn.style.left = x + "px";
+        btn.style.top = y + "px";
+    }
+</script>
+
+</body>
+</html>
